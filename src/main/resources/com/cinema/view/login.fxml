@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.cinema.controller.LoginController"
+           stylesheets="@../css/login.css">
+    
+    <VBox alignment="CENTER" spacing="20" styleClass="login-container" maxWidth="450" maxHeight="550">
+        <padding>
+            <Insets top="40" right="50" bottom="40" left="50"/>
+        </padding>
+        
+        <!-- Title -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="🎬 Cinema Booking" styleClass="title-label"/>
+            <Label text="Hệ thống bán vé xem phim online" styleClass="subtitle-label"/>
+        </VBox>
+        
+        <!-- Login Form -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            <!-- Username -->
+            <VBox spacing="5">
+                <Label text="Tài khoản" styleClass="field-label"/>
+                <TextField fx:id="usernameField" promptText="Nhập tài khoản"/>
+            </VBox>
+            
+            <!-- Password -->
+            <VBox spacing="5">
+                <Label text="Mật khẩu" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Nhập mật khẩu"/>
+            </VBox>
+            
+            <!-- Error Message -->
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            
+            <!-- Login Button -->
+            <Button text="Đăng nhập" onAction="#handleLogin" styleClass="login-button" maxWidth="Infinity">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+            </Button>
+            
+            <!-- Register Link -->
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Chưa có tài khoản?" style="-fx-font-size: 13px;"/>
+                <Button text="Đăng ký ngay" onAction="#handleRegister" styleClass="register-button"/>
+            </HBox>
+        </VBox>
+        
+        <!-- Footer -->
+        <Label text="Nhóm 13 - Bài tập lớn Cơ sở dữ liệu" style="-fx-font-size: 11px; -fx-text-fill: #999;">
+            <VBox.margin>
+                <Insets top="20"/>
+            </VBox.margin>
+        </Label>
+    </VBox>
+</StackPane>

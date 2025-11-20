@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="20" style="-fx-padding: 30;">
+    
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Quản lý nhân viên" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄 Làm mới" fx:id="refreshStaffBtn" 
+                style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+    
+    <!-- Staff Table -->
+    <TableView fx:id="staffTable" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+    </TableView>
+</VBox>

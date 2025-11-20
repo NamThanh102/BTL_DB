@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cinema.controller.StaffController"
+            stylesheets="@../css/staff.css">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header" spacing="20" alignment="CENTER_LEFT">
+            <Label text="👔 Staff Panel" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="5">
+                <Label fx:id="welcomeLabel" styleClass="welcome-label" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                <Label text="Nhân viên" styleClass="staff-badge"/>
+            </VBox>
+            <Button text="👤 Profile" onAction="#showProfile" styleClass="logout-button" 
+                    style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-margin-right: 10px;"/>
+            <Button text="🔑 Đổi mật khẩu" onAction="#handleChangePassword" styleClass="logout-button" 
+                    style="-fx-background-color: #388e3c; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-margin-right: 10px;"/>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="logout-button" 
+                    style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5;"/>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="0" style="-fx-background-color: #2c3e50; -fx-pref-width: 200;">
+            <Button text="🔍 Tìm khách hàng" onAction="#showCustomerSearch" 
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 15; -fx-alignment: CENTER_LEFT; -fx-font-size: 14px; -fx-cursor: hand; -fx-border-width: 0 0 1 0; -fx-border-color: #34495e;" 
+                    maxWidth="Infinity"/>
+            <Button text="⏰ Quản lý ca làm việc" onAction="#showShiftManagement" 
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 15; -fx-alignment: CENTER_LEFT; -fx-font-size: 14px; -fx-cursor: hand; -fx-border-width: 0 0 1 0; -fx-border-color: #34495e;" 
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 20;">
+            <VBox fx:id="customerSearchView" spacing="20">
+                <Label text="Tìm kiếm khách hàng" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                
+                <!-- Search Section -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Nhập tên, SĐT hoặc email khách hàng" 
+                              styleClass="search-field" prefWidth="400"/>
+                    <Button text="Tìm kiếm" onAction="#handleSearch" styleClass="search-button"/>
+                </HBox>
+                
+                <!-- Result Section -->
+                <VBox fx:id="resultContainer" spacing="15">
+                    <Label text="Kết quả tìm kiếm sẽ hiển thị ở đây" 
+                           style="-fx-text-fill: #999; -fx-font-size: 14px;"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

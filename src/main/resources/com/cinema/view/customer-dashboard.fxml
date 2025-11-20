@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cinema.controller.CustomerController"
+            stylesheets="@../css/customer.css">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header" spacing="20" alignment="CENTER_LEFT">
+            <Label text="🎬 Cinema Booking System" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="5">
+                <Label fx:id="welcomeLabel" styleClass="welcome-label"/>
+                <Label text="Khách hàng" style="-fx-text-fill: #bbdefb; -fx-font-size: 12px;"/>
+            </VBox>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="logout-button"/>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="5" prefWidth="200">
+            <padding>
+                <Insets top="10" bottom="10"/>
+            </padding>
+            <Button text="📋 Danh sách phim" onAction="#showMovies" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="🎫 Đặt vé" onAction="#showBooking" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="📜 Lịch sử giao dịch" onAction="#showHistory" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="👤 Thông tin cá nhân" onAction="#showProfile" styleClass="menu-button" maxWidth="Infinity"/>
+            <Button text="🔑 Đổi mật khẩu" onAction="#handleChangePassword" styleClass="menu-button" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <!-- Content will be loaded dynamically -->
+            <VBox spacing="20" alignment="TOP_LEFT">
+                <Label text="Chào mừng đến với hệ thống đặt vé xem phim!" styleClass="section-title"/>
+                <Label text="Vui lòng chọn chức năng từ menu bên trái." style="-fx-font-size: 14px; -fx-text-fill: #666;"/>
+                
+                <!-- Movie List Preview -->
+                <VBox spacing="10">
+                    <Label text="Phim đang chiếu" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                        <VBox fx:id="movieListContainer" spacing="15"/>
+                    </ScrollPane>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,305 @@
+-- MySQL Workbench Forward Engineering
+
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+-- -----------------------------------------------------
+-- Schema QuanLyBanVeOnline
+-- -----------------------------------------------------
+DROP SCHEMA IF EXISTS `QuanLyBanVeOnline` ;
+
+-- -----------------------------------------------------
+-- Schema QuanLyBanVeOnline
+-- -----------------------------------------------------
+CREATE SCHEMA IF NOT EXISTS `QuanLyBanVeOnline` DEFAULT CHARACTER SET utf8mb4 ;
+USE `QuanLyBanVeOnline` ;
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`BanQuanLy`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`BanQuanLy` (
+  `idBanQuanLy` CHAR(20) NOT NULL,
+  `TaiKhoan` CHAR(100) NOT NULL,
+  `MatKhau` CHAR(255) NOT NULL,
+  `HoTen` CHAR(100) NOT NULL,
+  `NgaySinh` DATE NOT NULL,
+  `SĐT` CHAR(20) NOT NULL,
+  `Email` CHAR(100) NOT NULL,
+  `VaiTro` CHAR(45) NOT NULL,
+  PRIMARY KEY (`idBanQuanLy`),
+  UNIQUE INDEX `idBanQuanLy_UNIQUE` (`idBanQuanLy` ASC) VISIBLE,
+  UNIQUE INDEX `TaiKhoanQL_UNIQUE` (`TaiKhoan` ASC) VISIBLE)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`NhanVien`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`NhanVien` (
+  `idNhanVien` CHAR(20) NOT NULL,
+  `TaiKhoan` CHAR(100) NOT NULL,
+  `MatKhau` CHAR(255) NOT NULL,
+  `HoTen` CHAR(100) NOT NULL,
+  `SĐT` CHAR(20) NOT NULL,
+  `Email` CHAR(100) NOT NULL,
+  `NgayBatDau` DATE NOT NULL,
+  `VaiTro` CHAR(45) NOT NULL,
+  `TrangThai` ENUM('DANGLAM', 'NGHIPHEP') NOT NULL,
+  `BanQuanLy_idBanQuanLy` CHAR(20) NOT NULL,
+  PRIMARY KEY (`idNhanVien`),
+  UNIQUE INDEX `idNhanVien_UNIQUE` (`idNhanVien` ASC) VISIBLE,
+  UNIQUE INDEX `TaiKhoanNV_UNIQUE` (`TaiKhoan` ASC) VISIBLE,
+  INDEX `fk_NhanVien_BanQuanLy1_idx` (`BanQuanLy_idBanQuanLy` ASC) VISIBLE,
+  CONSTRAINT `fk_NhanVien_BanQuanLy1`
+    FOREIGN KEY (`BanQuanLy_idBanQuanLy`)
+    REFERENCES `QuanLyBanVeOnline`.`BanQuanLy` (`idBanQuanLy`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`KhachHang`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`KhachHang` (
+  `idKhachHang` CHAR(20) NOT NULL,
+  `TaiKhoan` CHAR(100) NOT NULL,
+  `MatKhau` CHAR(255) NOT NULL,
+  `HoTen` CHAR(100) NOT NULL,
+  `NgaySinh` DATE NOT NULL,
+  `SĐT` CHAR(20) NOT NULL,
+  `Email` CHAR(100) NOT NULL,
+  `VaiTro` CHAR(45) NOT NULL,
+  PRIMARY KEY (`idKhachHang`),
+  UNIQUE INDEX `idKhachHang_UNIQUE` (`idKhachHang` ASC) VISIBLE,
+  UNIQUE INDEX `TaiKhoanKH_UNIQUE` (`TaiKhoan` ASC) VISIBLE)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`CaLamViec`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`CaLamViec` (
+  `idCaLamViec` INT NOT NULL AUTO_INCREMENT,
+  `NoiDung` ENUM('CASANG', 'CACHIEU', 'CATOI') NOT NULL,
+  `GioBatDau` TIME NOT NULL,
+  `GioKetThuc` TIME NOT NULL,
+  PRIMARY KEY (`idCaLamViec`))
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`LichCuThe`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`LichCuThe` (
+  `idLichCuThe` INT NOT NULL AUTO_INCREMENT,
+  `NgayLamViec` DATE NOT NULL,
+  `CaLamViec_idCaLamViec` INT NOT NULL,
+  `NhanVien_idNhanVien` CHAR(20) NOT NULL,
+  PRIMARY KEY (`idLichCuThe`),
+  UNIQUE INDEX `idLichCuThe_UNIQUE` (`idLichCuThe` ASC) VISIBLE,
+  INDEX `fk_LichCuThe_CaLamViec1_idx` (`CaLamViec_idCaLamViec` ASC) VISIBLE,
+  INDEX `fk_LichCuThe_NhanVien1_idx` (`NhanVien_idNhanVien` ASC) VISIBLE,
+  CONSTRAINT `fk_LichCuThe_CaLamViec1`
+    FOREIGN KEY (`CaLamViec_idCaLamViec`)
+    REFERENCES `QuanLyBanVeOnline`.`CaLamViec` (`idCaLamViec`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_LichCuThe_NhanVien1`
+    FOREIGN KEY (`NhanVien_idNhanVien`)
+    REFERENCES `QuanLyBanVeOnline`.`NhanVien` (`idNhanVien`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`PhongChieu`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`PhongChieu` (
+  `idPhongChieu` INT NOT NULL AUTO_INCREMENT,
+  `SucChua` INT NOT NULL,
+  `TrangThai` ENUM('DANGHOATDONG', 'BAOTRI', 'NGUNGHOATDONG') NOT NULL,
+  PRIMARY KEY (`idPhongChieu`))
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`Phim`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`Phim` (
+  `idPhim` INT NOT NULL AUTO_INCREMENT,
+  `Ten` CHAR(100) NOT NULL,
+  `NgayPhatHanh` DATE NOT NULL,
+  `ThoiLuong` FLOAT NOT NULL,
+  `NgonNguChinh` CHAR(50) NOT NULL,
+  `NoiDung` TEXT NOT NULL,
+  `BanQuanLy_idBanQuanLy` CHAR(20) NOT NULL,
+  PRIMARY KEY (`idPhim`),
+  INDEX `fk_Phim_BanQuanLy1_idx` (`BanQuanLy_idBanQuanLy` ASC) VISIBLE,
+  CONSTRAINT `fk_Phim_BanQuanLy1`
+    FOREIGN KEY (`BanQuanLy_idBanQuanLy`)
+    REFERENCES `QuanLyBanVeOnline`.`BanQuanLy` (`idBanQuanLy`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`SuatChieu`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`SuatChieu` (
+  `idSuatChieu` INT NOT NULL AUTO_INCREMENT,
+  `GiaVe` INT NOT NULL,
+  `ThoiGianBatDau` DATETIME NOT NULL,
+  `ThoiGianKetThuc` DATETIME NOT NULL,
+  `PhongChieu_idPhongChieu` INT NOT NULL,
+  `Phim_idPhim` INT NOT NULL,
+  `BanQuanLy_idBanQuanLy` CHAR(20) NOT NULL,
+  PRIMARY KEY (`idSuatChieu`),
+  INDEX `fk_SuatChieu_PhongChieu1_idx` (`PhongChieu_idPhongChieu` ASC) VISIBLE,
+  INDEX `fk_SuatChieu_Phim1_idx` (`Phim_idPhim` ASC) VISIBLE,
+  INDEX `fk_SuatChieu_BanQuanLy1_idx` (`BanQuanLy_idBanQuanLy` ASC) VISIBLE,
+  CONSTRAINT `fk_SuatChieu_PhongChieu1`
+    FOREIGN KEY (`PhongChieu_idPhongChieu`)
+    REFERENCES `QuanLyBanVeOnline`.`PhongChieu` (`idPhongChieu`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_SuatChieu_Phim1`
+    FOREIGN KEY (`Phim_idPhim`)
+    REFERENCES `QuanLyBanVeOnline`.`Phim` (`idPhim`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_SuatChieu_BanQuanLy1`
+    FOREIGN KEY (`BanQuanLy_idBanQuanLy`)
+    REFERENCES `QuanLyBanVeOnline`.`BanQuanLy` (`idBanQuanLy`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`PhuongThucThanhToan`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`PhuongThucThanhToan` (
+  `idPhuongThucThanhToan` INT NOT NULL AUTO_INCREMENT,
+  `NoiDung` CHAR(45) NOT NULL,
+  PRIMARY KEY (`idPhuongThucThanhToan`))
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`HoaDon`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`HoaDon` (
+  `idHoaDon` INT NOT NULL AUTO_INCREMENT,
+  `NgayThanhToan` DATETIME NOT NULL,
+  `PhuongThucThanhToan_idPhuongThucThanhToan` INT NOT NULL,
+  `KhachHang_idKhachHang` CHAR(20) NOT NULL,
+  PRIMARY KEY (`idHoaDon`),
+  INDEX `fk_HoaDon_PhuongThucThanhToan1_idx` (`PhuongThucThanhToan_idPhuongThucThanhToan` ASC) VISIBLE,
+  INDEX `fk_HoaDon_KhachHang1_idx` (`KhachHang_idKhachHang` ASC) VISIBLE,
+  CONSTRAINT `fk_HoaDon_PhuongThucThanhToan1`
+    FOREIGN KEY (`PhuongThucThanhToan_idPhuongThucThanhToan`)
+    REFERENCES `QuanLyBanVeOnline`.`PhuongThucThanhToan` (`idPhuongThucThanhToan`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_HoaDon_KhachHang1`
+    FOREIGN KEY (`KhachHang_idKhachHang`)
+    REFERENCES `QuanLyBanVeOnline`.`KhachHang` (`idKhachHang`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`Ghe`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`Ghe` (
+  `idGhe` INT NOT NULL AUTO_INCREMENT,
+  `TrangThai` ENUM('TOT', 'BAOTRI') NOT NULL,
+  `PhongChieu_idPhongChieu` INT NOT NULL,
+  `Hang` CHAR(5) NOT NULL,
+  `Cot` INT NOT NULL,
+  PRIMARY KEY (`idGhe`),
+  INDEX `fk_Ghe_PhongChieu1_idx` (`PhongChieu_idPhongChieu` ASC) VISIBLE,
+  UNIQUE INDEX `idGhe_UNIQUE` (`idGhe` ASC) VISIBLE,
+  UNIQUE INDEX `Vi_Tri_Ghe` (`Cot` ASC, `Hang` ASC, `PhongChieu_idPhongChieu` ASC) VISIBLE,
+  CONSTRAINT `fk_Ghe_PhongChieu1`
+    FOREIGN KEY (`PhongChieu_idPhongChieu`)
+    REFERENCES `QuanLyBanVeOnline`.`PhongChieu` (`idPhongChieu`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`VeXemPhim`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`VeXemPhim` (
+  `idVeXemPhim` INT NOT NULL AUTO_INCREMENT,
+  `TrangThai` ENUM('CHUATHANHTOAN', 'CONHIEULUC', 'HETHAN') NOT NULL,
+  `SuatChieu_idSuatChieu` INT NOT NULL,
+  `HoaDon_idHoaDon` INT NOT NULL,
+  `Ghe_idGhe` INT NOT NULL,
+  PRIMARY KEY (`idVeXemPhim`),
+  INDEX `fk_VeXemPhim_SuatChieu1_idx` (`SuatChieu_idSuatChieu` ASC) VISIBLE,
+  INDEX `fk_VeXemPhim_HoaDon1_idx` (`HoaDon_idHoaDon` ASC) VISIBLE,
+  INDEX `fk_VeXemPhim_Ghe1_idx` (`Ghe_idGhe` ASC) VISIBLE,
+  CONSTRAINT `fk_VeXemPhim_SuatChieu1`
+    FOREIGN KEY (`SuatChieu_idSuatChieu`)
+    REFERENCES `QuanLyBanVeOnline`.`SuatChieu` (`idSuatChieu`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_VeXemPhim_HoaDon1`
+    FOREIGN KEY (`HoaDon_idHoaDon`)
+    REFERENCES `QuanLyBanVeOnline`.`HoaDon` (`idHoaDon`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_VeXemPhim_Ghe1`
+    FOREIGN KEY (`Ghe_idGhe`)
+    REFERENCES `QuanLyBanVeOnline`.`Ghe` (`idGhe`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`TheLoai`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`TheLoai` (
+  `idTheLoai` INT NOT NULL AUTO_INCREMENT,
+  `NoiDung` CHAR(45) NOT NULL,
+  PRIMARY KEY (`idTheLoai`))
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `QuanLyBanVeOnline`.`TheLoai_has_Phim`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `QuanLyBanVeOnline`.`TheLoai_has_Phim` (
+  `TheLoai_idTheLoai` INT NOT NULL,
+  `Phim_idPhim` INT NOT NULL,
+  PRIMARY KEY (`TheLoai_idTheLoai`, `Phim_idPhim`),
+  INDEX `fk_TheLoai_has_Phim_Phim1_idx` (`Phim_idPhim` ASC) VISIBLE,
+  INDEX `fk_TheLoai_has_Phim_TheLoai1_idx` (`TheLoai_idTheLoai` ASC) VISIBLE,
+  CONSTRAINT `fk_TheLoai_has_Phim_TheLoai1`
+    FOREIGN KEY (`TheLoai_idTheLoai`)
+    REFERENCES `QuanLyBanVeOnline`.`TheLoai` (`idTheLoai`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_TheLoai_has_Phim_Phim1`
+    FOREIGN KEY (`Phim_idPhim`)
+    REFERENCES `QuanLyBanVeOnline`.`Phim` (`idPhim`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+
+
+

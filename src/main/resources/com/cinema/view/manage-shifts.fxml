@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="20" style="-fx-padding: 20;">
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Quản lý ca làm việc" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Thêm ca làm việc" styleClass="add-button"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 5; -fx-font-size: 14px; -fx-cursor: hand;"
+                onAction="#handleAddShift"/>
+    </HBox>
+
+    <TableView fx:id="shiftTable" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="Chưa có ca làm việc nào" style="-fx-text-fill: #999;"/>
+        </placeholder>
+    </TableView>
+</VBox>

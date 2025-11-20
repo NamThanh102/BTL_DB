@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cinema.controller.ManagerController"
+            stylesheets="@../css/manager.css">
+
+    <!-- Header -->
+    <top>
+        <HBox styleClass="header" spacing="20" alignment="CENTER_LEFT">
+            <Label text="⚙️ Manager Dashboard" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="5">
+                <Label fx:id="welcomeLabel" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                <Label text="Quản lý" styleClass="manager-badge"/>
+            </VBox>
+            <Button text="Đăng xuất" onAction="#handleLogout" 
+                    style="-fx-background-color: #e53935; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5;"/>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-width: 0 1 0 0;" 
+              spacing="5" prefWidth="200">
+            <padding>
+                <Insets top="10" bottom="10"/>
+            </padding>
+            <Button text="📊 Báo cáo" onAction="#showReports" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+            <Button text="🎬 Quản lý phim" onAction="#showMovies" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+            <Button text="🎞️ Quản lý suất chiếu" onAction="#showShowtimes" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+            <Button text="👥 Quản lý nhân viên" onAction="#showStaff" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+            <Button text="📅 Quản lý ca làm" onAction="#showWorkSchedule" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+            <Button text="🔑 Đổi mật khẩu" onAction="#handleChangePassword" 
+                    style="-fx-background-color: transparent; -fx-padding: 15 20; -fx-cursor: hand;" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Content -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <VBox spacing="20" style="-fx-padding: 30;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Quản lý phim" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Thêm" onAction="#handleAddMovie" 
+                            style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    <Button text="🔄 Làm mới" onAction="#loadMovies" 
+                            style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                </HBox>
+                
+                <!-- Movie Table -->
+                <TableView fx:id="movieTable" style="-fx-background-color: white;">
+                </TableView>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      spacing="20" style="-fx-padding: 30;">
+    
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Quản lý suất chiếu" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Thêm" fx:id="addShowtimeBtn" 
+                style="-fx-background-color: #4caf50; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+        <Button text="🔄 Làm mới" fx:id="refreshShowtimeBtn" 
+                style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+    </HBox>
+    
+    <!-- Showtime Table -->
+    <TableView fx:id="showtimeTable" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
+    </TableView>
+</VBox>
